@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hargrove & Ellis — Attorneys at Law</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0C1628;
+  --navy-mid:#162040;
+  --navy-light:#1E2E52;
+  --gold:#C9A96E;
+  --gold-light:#E8C990;
+  --parchment:#F7F3EB;
+  --white:#FDFCFA;
+  --gray:#8A8A8A;
+  --font-serif:'Libre Baskerville',serif;
+  --font-sans:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--font-sans);overflow-x:hidden}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(12,22,40,0.97);
+  border-bottom:1px solid rgba(201,169,110,0.15);
+  backdrop-filter:blur(10px);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:80px;
+}
+.nav-logo{
+  display:flex;flex-direction:column;cursor:pointer;
+}
+.logo-main{
+  font-family:var(--font-serif);font-size:20px;font-weight:700;
+  color:var(--white);letter-spacing:2px;
+}
+.logo-sub{
+  font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:400;margin-top:2px;
+}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  color:rgba(253,252,250,0.6);cursor:pointer;text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);padding:12px 28px;
+  font-family:var(--font-sans);font-size:11px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  transition:background 0.3s,color 0.3s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--navy)}
+
+/* ═══ HOME PAGE ═══ */
+#home{background:var(--navy)}
+
+/* Hero */
+.hero-law{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  position:relative;overflow:hidden;
+  padding:140px 80px 80px;
+  max-width:1280px;margin:0 auto;
+}
+
+/* Decorative vertical lines */
+.hero-lines{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  display:flex;justify-content:space-between;padding:0 80px;
+}
+.v-line{width:1px;background:linear-gradient(to bottom,transparent,rgba(201,169,110,0.08),transparent);height:100%}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-bottom:48px;position:relative;z-index:2;
+  animation:fadeUp 0.8s ease both;
+}
+.badge-rule{width:48px;height:1px;background:var(--gold)}
+.badge-text{
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+
+.hero-h1{
+  font-family:var(--font-serif);
+  font-size:clamp(52px,7vw,110px);
+  font-weight:700;
+  line-height:1.0;
+  letter-spacing:-1px;
+  color:var(--white);
+  position:relative;z-index:2;
+  max-width:900px;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+.hero-h1 .gold-word{color:var(--gold)}
+.hero-h1 em{font-style:italic;font-weight:400}
+
+.hero-columns{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:48px;margin-top:72px;
+  position:relative;z-index:2;
+  animation:fadeUp 0.8s 0.25s ease both;
+}
+.hero-col-text{
+  font-size:15px;line-height:1.8;
+  color:rgba(253,252,250,0.55);font-weight:300;
+}
+.hero-col-text strong{color:var(--white);font-weight:500}
+
+.hero-col-stats{
+  display:flex;flex-direction:column;gap:32px;
+  padding-left:48px;border-left:1px solid rgba(201,169,110,0.2);
+}
+.h-stat-num{
+  font-family:var(--font-serif);font-size:52px;color:var(--gold-light);
+  line-height:1;font-style:italic;
+}
+.h-stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:4px}
+
+.hero-col-cta{
+  display:flex;flex-direction:column;justify-content:flex-end;gap:16px;
+}
+.btn-gold{
+  background:var(--gold);color:var(--navy);
+  border:none;padding:18px 36px;
+  font-family:var(--font-sans);font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  transition:background 0.2s,transform 0.2s;
+  display:inline-block;text-align:center;
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline-gold{
+  background:transparent;color:var(--gold);
+  border:1px solid rgba(201,169,110,0.4);
+  padding:17px 36px;
+  font-family:var(--font-sans);font-size:12px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-outline-gold:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* Decorative ornament */
+.hero-ornament{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  width:400px;height:400px;
+  border-radius:50%;
+  border:1px solid rgba(201,169,110,0.08);
+  display:flex;align-items:center;justify-content:center;
+  z-index:1;
+}
+.hero-ornament::before{
+  content:'';position:absolute;
+  width:320px;height:320px;border-radius:50%;
+  border:1px solid rgba(201,169,110,0.06);
+}
+.hero-ornament::after{
+  content:'⚖';font-size:80px;color:rgba(201,169,110,0.07);
+}
+
+/* Gold divider */
+.gold-divider{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;gap:16px;padding:0 80px;
+}
+.gd-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,0.3),transparent)}
+.gd-diamond{
+  width:8px;height:8px;background:var(--gold);
+  transform:rotate(45deg);flex-shrink:0;
+}
+
+/* Practice Areas */
+.practice-section{
+  max-width:1280px;margin:80px auto;padding:0 80px;
+}
+.section-head{margin-bottom:56px}
+.sec-eyebrow{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.sec-title{
+  font-family:var(--font-serif);font-size:clamp(36px,4vw,56px);
+  font-weight:700;color:var(--white);line-height:1.1;
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+
+.practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,169,110,0.08)}
+.practice-card{
+  background:var(--navy);padding:52px 40px;
+  position:relative;overflow:hidden;
+  transition:background 0.4s;cursor:default;
+}
+.practice-card:hover{background:var(--navy-mid)}
+.practice-card::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--gold),var(--gold-light));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.practice-card:hover::before{transform:scaleX(1)}
+.pc-icon{font-size:28px;margin-bottom:24px;display:block}
+.pc-num{
+  position:absolute;top:32px;right:32px;
+  font-family:var(--font-serif);font-size:48px;font-style:italic;
+  color:rgba(201,169,110,0.06);line-height:1;
+}
+.pc-title{
+  font-family:var(--font-serif);font-size:22px;font-weight:700;
+  color:var(--white);margin-bottom:14px;
+}
+.pc-desc{font-size:13px;line-height:1.8;color:rgba(253,252,250,0.45)}
+
+/* Testimonials */
+.testimonial-section{
+  background:var(--navy-mid);padding:100px 80px;
+  position:relative;overflow:hidden;
+}
+.testimonial-section::before{
+  content:'"';
+  position:absolute;left:80px;top:-40px;
+  font-family:var(--font-serif);font-size:400px;
+  color:rgba(201,169,110,0.04);line-height:1;
+}
+.test-inner{max-width:1280px;margin:0 auto;}
+.test-quote{
+  font-family:var(--font-serif);font-size:clamp(20px,3vw,30px);
+  font-style:italic;line-height:1.6;
+  color:var(--white);max-width:800px;margin:0 auto 40px;text-align:center;
+}
+.test-attr{
+  text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+.test-dots{display:flex;justify-content:center;gap:8px;margin-top:32px}
+.t-dot{width:6px;height:6px;border-radius:50%;background:rgba(201,169,110,0.3);cursor:pointer;transition:background 0.2s}
+.t-dot.active{background:var(--gold)}
+
+/* Awards */
+.awards-bar{
+  max-width:1280px;margin:80px auto;padding:0 80px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:rgba(201,169,110,0.1);
+}
+.award-item{
+  padding:40px 32px;text-align:center;background:var(--navy);
+  transition:background 0.3s;
+}
+.award-item:hover{background:var(--navy-mid)}
+.award-icon{font-size:32px;display:block;margin-bottom:12px}
+.award-name{
+  font-family:var(--font-serif);font-size:16px;color:var(--gold-light);
+  margin-bottom:6px;
+}
+.award-body{font-size:12px;color:var(--gray)}
+
+/* ═══ ABOUT PAGE ═══ */
+#about{background:var(--navy);padding-top:80px}
+
+.about-banner{
+  background:var(--navy-mid);padding:120px 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;max-width:100%;
+}
+.about-portrait-wrap{
+  aspect-ratio:3/4;background:var(--navy-light);
+  position:relative;overflow:hidden;max-width:420px;
+}
+.portrait-texture{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,169,110,0.1),transparent 60%),
+             url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.portrait-label{
+  position:absolute;bottom:32px;left:32px;right:32px;
+  font-family:var(--font-serif);font-size:22px;font-style:italic;
+  color:var(--gold-light);
+}
+.portrait-year{
+  position:absolute;top:32px;right:32px;
+  font-size:11px;letter-spacing:3px;color:var(--gray);
+}
+.about-text-block .sec-title{margin-bottom:28px}
+.about-para{font-size:15px;line-height:1.9;color:rgba(253,252,250,0.55);margin-bottom:20px}
+.about-para strong{color:var(--white);font-weight:500}
+
+.attorneys-section{
+  max-width:1280px;margin:80px auto;padding:0 80px;
+}
+.attorneys-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;
+}
+.attorney-card{
+  border:1px solid rgba(201,169,110,0.12);padding:40px 32px;
+  transition:border-color 0.3s,background 0.3s;cursor:default;
+  position:relative;
+}
+.attorney-card:hover{border-color:rgba(201,169,110,0.4);background:rgba(201,169,110,0.03)}
+.atty-initials{
+  width:64px;height:64px;background:var(--navy-light);
+  border:1px solid rgba(201,169,110,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-size:22px;color:var(--gold);
+  margin-bottom:24px;
+}
+.atty-name{
+  font-family:var(--font-serif);font-size:20px;color:var(--white);
+  margin-bottom:6px;
+}
+.atty-title{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+}
+.atty-spec{font-size:13px;color:var(--gray);line-height:1.6}
+.atty-bar{
+  position:absolute;top:0;left:0;width:2px;height:0;
+  background:var(--gold);transition:height 0.4s;
+}
+.attorney-card:hover .atty-bar{height:100%}
+
+/* ═══ CONTACT PAGE ═══ */
+#contact{background:var(--navy);padding-top:80px}
+.contact-law{max-width:1280px;margin:0 auto;padding:80px 80px}
+.contact-law-head{margin-bottom:64px}
+
+.contact-law-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px}
+
+.law-form-section{}
+.lf-title{
+  font-family:var(--font-serif);font-size:32px;color:var(--white);
+  margin-bottom:40px;
+}
+.lf-group{margin-bottom:32px}
+.lf-label{
+  display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;font-weight:500;
+}
+.lf-input,.lf-select,.lf-textarea{
+  width:100%;background:rgba(253,252,250,0.03);
+  border:1px solid rgba(201,169,110,0.15);
+  color:var(--white);font-family:var(--font-sans);font-size:15px;
+  padding:16px 20px;outline:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.lf-input:focus,.lf-select:focus,.lf-textarea:focus{
+  border-color:rgba(201,169,110,0.5);background:rgba(201,169,110,0.04);
+}
+.lf-select{cursor:pointer;appearance:none;color:rgba(253,252,250,0.7)}
+.lf-select option{background:var(--navy);color:var(--white)}
+.lf-textarea{min-height:140px;resize:vertical}
+.lf-disclaimer{
+  font-size:11px;color:var(--gray);line-height:1.6;
+  border-left:2px solid rgba(201,169,110,0.2);padding-left:12px;margin:20px 0;
+  font-style:italic;
+}
+.lf-submit{
+  background:var(--gold);color:var(--navy);border:none;
+  width:100%;padding:20px;
+  font-family:var(--font-sans);font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;cursor:pointer;
+  transition:background 0.2s;
+}
+.lf-submit:hover{background:var(--gold-light)}
+
+.law-offices-section{}
+.lo-title{
+  font-family:var(--font-serif);font-size:28px;color:var(--white);
+  margin-bottom:40px;
+}
+.office-card{
+  border:1px solid rgba(201,169,110,0.1);padding:32px;
+  margin-bottom:20px;position:relative;
+  transition:border-color 0.3s;
+}
+.office-card:hover{border-color:rgba(201,169,110,0.3)}
+.oc-city{
+  font-family:var(--font-serif);font-size:18px;color:var(--gold);
+  margin-bottom:8px;display:flex;align-items:center;gap:10px;
+}
+.oc-city::before{content:'';width:16px;height:1px;background:var(--gold)}
+.oc-addr{font-size:13px;line-height:1.7;color:rgba(253,252,250,0.5);margin-bottom:8px}
+.oc-phone{font-size:13px;color:var(--gold-light)}
+
+.emergency-box{
+  background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.2);
+  padding:28px 32px;margin-top:32px;
+}
+.em-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.em-text{font-size:14px;color:var(--white);font-weight:500}
+
+/* FOOTER */
+.law-footer{
+  background:#080F1C;border-top:1px solid rgba(201,169,110,0.1);
+  padding:60px 80px;
+}
+.lf-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.lf-brand{}
+.lf-brand-name{
+  font-family:var(--font-serif);font-size:22px;color:var(--white);
+  letter-spacing:1px;margin-bottom:6px;
+}
+.lf-tagline{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.lf-para{font-size:13px;line-height:1.7;color:var(--gray);margin-top:20px}
+.lf-col-title{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.lf-col-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.lf-col-links a{font-size:13px;color:var(--gray);cursor:pointer;text-decoration:none;transition:color 0.2s}
+.lf-col-links a:hover{color:var(--white)}
+.lf-bottom{
+  max-width:1280px;margin:0 auto;
+  border-top:1px solid rgba(253,252,250,0.05);padding-top:32px;margin-top:60px;
+  display:flex;justify-content:space-between;
+  font-size:11px;color:var(--gray);letter-spacing:1px;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+@media(max-width:1100px){
+  .hero-columns{grid-template-columns:1fr 1fr}
+  .hero-col-cta{display:none}
+}
+@media(max-width:900px){
+  .nav-inner{padding:0 24px}
+  .hero-law{padding:120px 32px 60px}
+  .hero-h1{font-size:clamp(44px,10vw,80px)}
+  .hero-columns{grid-template-columns:1fr}
+  .hero-ornament{display:none}
+  .gold-divider,.practice-section,.attorneys-section,.contact-law{padding-left:24px;padding-right:24px}
+  .practice-grid{grid-template-columns:1fr}
+  .attorneys-grid{grid-template-columns:1fr}
+  .about-banner{grid-template-columns:1fr;padding:60px 32px}
+  .about-portrait-wrap{max-width:100%;aspect-ratio:2/1}
+  .contact-law-grid{grid-template-columns:1fr}
+  .awards-bar{grid-template-columns:repeat(2,1fr)}
+  .law-footer{padding:40px 24px}
+  .lf-inner{grid-template-columns:1fr 1fr}
+  .lf-bottom{flex-direction:column;gap:12px}
+}
+
+/* =========================
+   EXTRA MOBILE FIXES
+   ========================= */
+
+/* Small phones (≤600px) */
+@media (max-width: 600px){
+
+  /* NAV */
+  .nav-inner{
+    padding: 0 16px;
+    height: 70px;
+  }
+  .nav-links{
+    display: none; /* hide links for small screens */
+  }
+  .nav-cta{
+    padding: 10px 16px;
+    font-size: 10px;
+  }
+  .logo-main{
+    font-size: 16px;
+  }
+  .logo-sub{
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  /* HERO */
+  .hero-law{
+    padding: 110px 16px 40px;
+  }
+  .hero-h1{
+    font-size: 36px;
+    line-height: 1.1;
+  }
+  .hero-columns{
+    gap: 32px;
+  }
+  .hero-col-text{
+    font-size: 14px;
+  }
+  .hero-col-stats{
+    padding-left: 0;
+    border-left: none;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .h-stat-num{
+    font-size: 32px;
+  }
+
+  /* DIVIDER */
+  .gold-divider{
+    padding: 0 16px;
+  }
+
+  /* PRACTICE */
+  .practice-section{
+    padding: 0 16px;
+    margin: 60px auto;
+  }
+  .practice-card{
+    padding: 32px 20px;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial-section{
+    padding: 60px 16px;
+  }
+  .test-quote{
+    font-size: 18px;
+  }
+
+  /* AWARDS */
+  .awards-bar{
+    padding: 0 16px;
+    grid-template-columns: 1fr;
+  }
+
+  /* ABOUT */
+  .about-banner{
+    padding: 60px 16px;
+    gap: 40px;
+  }
+  .about-para{
+    font-size: 14px;
+  }
+
+  /* ATTORNEYS */
+  .attorneys-section{
+    padding: 0 16px;
+  }
+
+  /* CONTACT */
+  .contact-law{
+    padding: 60px 16px;
+  }
+  .lf-title{
+    font-size: 24px;
+  }
+  .contact-law-grid{
+    gap: 40px;
+  }
+
+  /* FORM GRID STACK */
+  .law-form-section > div[style*="grid-template-columns"]{
+    grid-template-columns: 1fr !important;
+  }
+
+  /* FOOTER */
+  .law-footer{
+    padding: 40px 16px;
+  }
+  .lf-inner{
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* MOBILE MENU */
+.menu-toggle{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+}
+.menu-toggle span{
+  width:22px;
+  height:2px;
+  background:var(--white);
+  display:block;
+}
+
+/* Mobile dropdown */
+.mobile-menu{
+  position:fixed;
+  top:80px;
+  left:0;
+  right:0;
+  background:var(--navy);
+  border-bottom:1px solid rgba(201,169,110,0.15);
+  display:none;
+  flex-direction:column;
+  padding:20px;
+  z-index:999;
+}
+.mobile-menu a{
+  padding:14px 0;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(253,252,250,0.7);
+  text-decoration:none;
+}
+.mobile-menu a:hover{
+  color:var(--gold);
+}
+
+/* SHOW ON MOBILE */
+@media (max-width:600px){
+  .menu-toggle{
+    display:flex;
+  }
+  .nav-links{
+    display:none;
+  }
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="logo-main">HARGROVE & ELLIS</div>
+      <div class="logo-sub">Attorneys at Law</div>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Practice</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">Firm</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+    <!-- <button class="nav-cta" onclick="showPage('contact')">Free Consultation</button> -->
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">Practice</a>
+  <a onclick="showPage('about');toggleMenu()">Firm</a>
+  <a onclick="showPage('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ══ HOME ══ -->
+<div id="home" class="page active">
+  <div class="hero-lines">
+    <div class="v-line"></div><div class="v-line"></div><div class="v-line"></div>
+    <div class="v-line"></div><div class="v-line"></div>
+  </div>
+
+  <section class="hero-law">
+    <div class="hero-ornament"></div>
+    <div class="hero-badge">
+      <div class="badge-rule"></div>
+      <div class="badge-text">Est. 1984 · 40 Years of Excellence</div>
+      <div class="badge-rule"></div>
+    </div>
+    <h1 class="hero-h1">
+      Justice Delivered.<br>
+      Rights <em>Defended.</em><br>
+      <span class="gold-word">Results Secured.</span>
+    </h1>
+    <div class="hero-columns">
+      <div class="hero-col-text">
+        Hargrove & Ellis is one of America's most respected litigation firms, with a forty-year legacy of representing corporations, families, and individuals in matters of <strong>extraordinary complexity and consequence.</strong>
+      </div>
+      <div class="hero-col-stats">
+        <div>
+          <div class="h-stat-num">$4.2B</div>
+          <div class="h-stat-label">Recovered for Clients</div>
+        </div>
+        <div>
+          <div class="h-stat-num">97%</div>
+          <div class="h-stat-label">Favorable Verdicts</div>
+        </div>
+        <div>
+          <div class="h-stat-num">40yr</div>
+          <div class="h-stat-label">Firm History</div>
+        </div>
+      </div>
+      <div class="hero-col-cta">
+        <button class="btn-gold" onclick="showPage('contact')">Schedule Consultation</button>
+        <button class="btn-outline-gold" onclick="showPage('about')">Meet Our Attorneys</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider">
+    <div class="gd-line"></div>
+    <div class="gd-diamond"></div>
+    <div class="gd-line"></div>
+  </div>
+
+  <section class="practice-section">
+    <div class="section-head">
+      <div class="sec-eyebrow">Practice Areas</div>
+      <h2 class="sec-title">We Serve Every<br><em>Corner of the Law</em></h2>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="pc-num">I</div>
+        <span class="pc-icon">⚖️</span>
+        <div class="pc-title">Corporate Litigation</div>
+        <p class="pc-desc">From shareholder disputes to breach of contract, we represent businesses at every scale in high-stakes commercial litigation.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">II</div>
+        <span class="pc-icon">🏛️</span>
+        <div class="pc-title">Constitutional Law</div>
+        <p class="pc-desc">We've argued before the Supreme Court and fought landmark civil rights cases that changed American legal precedent.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">III</div>
+        <span class="pc-icon">📋</span>
+        <div class="pc-title">Mergers & Acquisitions</div>
+        <p class="pc-desc">Guiding multi-billion dollar transactions with precision — from due diligence through close and beyond.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">IV</div>
+        <span class="pc-icon">🛡️</span>
+        <div class="pc-title">Criminal Defense</div>
+        <p class="pc-desc">Elite criminal defense for executives, professionals, and individuals facing serious state and federal charges.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">V</div>
+        <span class="pc-icon">🏠</span>
+        <div class="pc-title">Real Estate Law</div>
+        <p class="pc-desc">Complex commercial real estate transactions, zoning disputes, and development agreements nationwide.</p>
+      </div>
+      <div class="practice-card">
+        <div class="pc-num">VI</div>
+        <span class="pc-icon">👨‍👩‍👧</span>
+        <div class="pc-title">Family & Estate Law</div>
+        <p class="pc-desc">Sensitive, discreet, and sophisticated representation in family court, estate planning, and probate matters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testimonial-section">
+    <div class="test-inner">
+      <div class="sec-eyebrow" style="justify-content:center;margin-bottom:40px">Client Testimonials</div>
+      <p class="test-quote" id="test-text">"Hargrove & Ellis didn't just win our case — they changed the trajectory of our company. Their command of the courtroom is unlike anything I have ever witnessed."</p>
+      <div class="test-attr" id="test-attr">— Chairman, Fortune 500 Corporation</div>
+      <div class="test-dots">
+        <div class="t-dot active" onclick="setTest(0)"></div>
+        <div class="t-dot" onclick="setTest(1)"></div>
+        <div class="t-dot" onclick="setTest(2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <div class="awards-bar">
+    <div class="award-item">
+      <span class="award-icon">🏆</span>
+      <div class="award-name">Best Law Firm</div>
+      <div class="award-body">US News & World Report, 2023</div>
+    </div>
+    <div class="award-item">
+      <span class="award-icon">⭐</span>
+      <div class="award-name">AmLaw 100</div>
+      <div class="award-body">Top 100 Firm Nationwide</div>
+    </div>
+    <div class="award-item">
+      <span class="award-icon">🎖️</span>
+      <div class="award-name">Super Lawyers</div>
+      <div class="award-body">Rated — Multiple Attorneys</div>
+    </div>
+    <div class="award-item">
+      <span class="award-icon">📰</span>
+      <div class="award-name">Chambers USA</div>
+      <div class="award-body">Band 1 — Litigation, New York</div>
+    </div>
+  </div>
+
+  <div class="law-footer">
+    <div class="lf-inner">
+      <div class="lf-brand">
+        <div class="lf-brand-name">Hargrove & Ellis LLP</div>
+        <div class="lf-tagline">Attorneys at Law · Est. 1984</div>
+        <p class="lf-para">A distinguished litigation firm with a forty-year legacy of achieving extraordinary results for clients across the full spectrum of legal practice.</p>
+      </div>
+      <div>
+        <div class="lf-col-title">Practice</div>
+        <ul class="lf-col-links">
+          <li><a>Corporate Law</a></li>
+          <li><a>Litigation</a></li>
+          <li><a>Real Estate</a></li>
+          <li><a>Criminal Defense</a></li>
+          <li><a>Family Law</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="lf-col-title">Firm</div>
+        <ul class="lf-col-links">
+          <li><a onclick="showPage('about')">Our Attorneys</a></li>
+          <li><a>Firm History</a></li>
+          <li><a>Awards</a></li>
+          <li><a>Pro Bono</a></li>
+          <li><a>Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="lf-col-title">Contact</div>
+        <ul class="lf-col-links">
+          <li><a onclick="showPage('contact')">Consultation</a></li>
+          <li><a>Offices</a></li>
+          <li><a>Media</a></li>
+          <li><a>Alumni</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lf-bottom">
+      <div>© 2024 Hargrove & Ellis LLP. All Rights Reserved.</div>
+      <div>Attorney Advertising · Prior results do not guarantee a similar outcome.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div id="about" class="page">
+  <div class="about-banner">
+    <div class="about-portrait-wrap">
+      <div class="portrait-texture"></div>
+      <div class="portrait-year">Since 1984</div>
+      <div class="portrait-label">Forty Years.<br>One Standard.</div>
+    </div>
+    <div class="about-text-block">
+      <div class="sec-eyebrow" style="margin-bottom:16px">Our Firm</div>
+      <h2 class="sec-title" style="margin-bottom:32px">Built on <em>Principle</em></h2>
+      <p class="about-para">Founded in 1984 by <strong>William Hargrove</strong> and <strong>Carol Ellis</strong> — two former federal prosecutors who believed that exceptional legal work required both intellectual rigor and moral courage — Hargrove & Ellis has grown into a national firm while maintaining the focused intensity of a boutique practice.</p>
+      <p class="about-para">Our philosophy is simple: we take the cases we can win, we prepare obsessively, and we never lose sight of the human stakes behind every legal matter we handle.</p>
+      <p class="about-para">We are proud members of the <strong>American Bar Association</strong>, the <strong>National Trial Lawyers Association</strong>, and hold the highest Martindale-Hubbell peer review rating.</p>
+      <div style="margin-top:32px">
+        <button class="btn-gold" onclick="showPage('contact')">Schedule a Consultation</button>
+      </div>
+    </div>
+  </div>
+  <div class="attorneys-section">
+    <div class="sec-eyebrow">Our Attorneys</div>
+    <h2 class="sec-title" style="margin-top:12px">The <em>Bench</em></h2>
+    <div class="attorneys-grid">
+      <div class="attorney-card">
+        <div class="atty-bar"></div>
+        <div class="atty-initials">WH</div>
+        <div class="atty-name">William A. Hargrove</div>
+        <div class="atty-title">Founding Partner</div>
+        <p class="atty-spec">40 years of practice. Former U.S. Attorney, SDNY. Specializes in high-stakes commercial litigation and white-collar defense.</p>
+      </div>
+      <div class="attorney-card">
+        <div class="atty-bar"></div>
+        <div class="atty-initials">CE</div>
+        <div class="atty-name">Carol M. Ellis</div>
+        <div class="atty-title">Founding Partner</div>
+        <p class="atty-spec">Former DOJ trial attorney. Nationally recognized in constitutional law and civil rights litigation. Argued before SCOTUS twice.</p>
+      </div>
+      <div class="attorney-card">
+        <div class="atty-bar"></div>
+        <div class="atty-initials">RK</div>
+        <div class="atty-name">Robert Kwan</div>
+        <div class="atty-title">Senior Partner</div>
+        <p class="atty-spec">Yale Law, '02. M&A and corporate transactions counsel to Fortune 100 companies across technology, finance, and healthcare sectors.</p>
+      </div>
+      <div class="attorney-card">
+        <div class="atty-bar"></div>
+        <div class="atty-initials">SV</div>
+        <div class="atty-name">Sophia Vasquez</div>
+        <div class="atty-title">Partner</div>
+        <p class="atty-spec">Family and estate law specialist. Known for exceptional discretion and favorable outcomes in high-net-worth divorce and custody matters.</p>
+      </div>
+      <div class="attorney-card">
+        <div class="atty-bar"></div>
+        <div class="atty-initials">DM</div>
+        <div class="atty-name">Dr. David Morrow</div>
+        <div class="atty-title">Partner</div>
+        <p class="atty-spec">PhD, Criminology. Criminal defense and regulatory compliance for executives, physicians, and financial professionals.</p>
+      </div>
+      <div class="attorney-card">
+        <div class="atty-bar"></div>
+        <div class="atty-initials">LT</div>
+        <div class="atty-name">Linda Trujillo</div>
+        <div class="atty-title">Associate</div>
+        <p class="atty-spec">Harvard Law, '19. Rising star in real estate and land use law. Represents developers on complex urban projects nationwide.</p>
+      </div>
+    </div>
+  </div>
+  <div class="law-footer">
+    <div class="lf-inner">
+      <div class="lf-brand">
+        <div class="lf-brand-name">Hargrove & Ellis LLP</div>
+        <div class="lf-tagline">Attorneys at Law · Est. 1984</div>
+      </div>
+      <div><div class="lf-col-title">Practice</div>
+        <ul class="lf-col-links"><li><a>Corporate Law</a></li><li><a>Litigation</a></li><li><a>Real Estate</a></li></ul>
+      </div>
+      <div><div class="lf-col-title">Firm</div>
+        <ul class="lf-col-links"><li><a onclick="showPage('about')">Attorneys</a></li><li><a>History</a></li><li><a>Awards</a></li></ul>
+      </div>
+      <div><div class="lf-col-title">Connect</div>
+        <ul class="lf-col-links"><li><a onclick="showPage('contact')">Consultation</a></li><li><a>Offices</a></li></ul>
+      </div>
+    </div>
+    <div class="lf-bottom"><div>© 2024 Hargrove & Ellis LLP. All Rights Reserved.</div><div>Attorney Advertising</div></div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div id="contact" class="page">
+  <div class="contact-law">
+    <div class="contact-law-head">
+      <div class="sec-eyebrow" style="margin-bottom:16px">Begin Your Case</div>
+      <h2 class="sec-title">Request a <em>Consultation</em></h2>
+    </div>
+    <div class="contact-law-grid">
+      <div class="law-form-section">
+        <div class="lf-title">Confidential Inquiry Form</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div class="lf-group"><label class="lf-label">First Name</label><input class="lf-input" id="lf-first" placeholder="William"/></div>
+          <div class="lf-group"><label class="lf-label">Last Name</label><input class="lf-input" id="lf-last" placeholder="Hargrove"/></div>
+        </div>
+        <div class="lf-group"><label class="lf-label">Email Address</label><input class="lf-input" type="email" id="lf-email" placeholder="you@email.com"/></div>
+        <div class="lf-group"><label class="lf-label">Phone Number</label><input class="lf-input" id="lf-phone" placeholder="+1 (212) 555-0000"/></div>
+        <div class="lf-group">
+          <label class="lf-label">Practice Area</label>
+          <select class="lf-select" id="lf-area">
+            <option value="">Select practice area…</option>
+            <option>Corporate Litigation</option>
+            <option>Criminal Defense</option>
+            <option>M&A / Transactions</option>
+            <option>Family & Estate Law</option>
+            <option>Real Estate Law</option>
+            <option>Constitutional Law</option>
+          </select>
+        </div>
+        <div class="lf-group"><label class="lf-label">Describe Your Matter</label><textarea class="lf-textarea" id="lf-msg" placeholder="Please provide a brief, confidential summary of your legal matter…"></textarea></div>
+        <p class="lf-disclaimer">All communications through this form are protected by attorney-client privilege. Your information will not be shared with any third parties.</p>
+        <button class="lf-submit" onclick="submitLaw()">Request Consultation →</button>
+        <div id="law-success" style="display:none;margin-top:16px;font-size:13px;color:var(--gold);letter-spacing:1px">✦ Thank you. An attorney will contact you within 24 hours.</div>
+      </div>
+      <div class="law-offices-section">
+        <div class="lo-title">Our Offices</div>
+        <div class="office-card">
+          <div class="oc-city">New York (HQ)</div>
+          <div class="oc-addr">425 Park Avenue, 36th Floor<br>New York, New York 10022</div>
+          <div class="oc-phone">+1 (212) 555 7700</div>
+        </div>
+        <div class="office-card">
+          <div class="oc-city">Washington, D.C.</div>
+          <div class="oc-addr">1700 K Street NW, Suite 900<br>Washington, D.C. 20006</div>
+          <div class="oc-phone">+1 (202) 555 3300</div>
+        </div>
+        <div class="office-card">
+          <div class="oc-city">Los Angeles</div>
+          <div class="oc-addr">2049 Century Park East, Suite 3400<br>Los Angeles, California 90067</div>
+          <div class="oc-phone">+1 (310) 555 9900</div>
+        </div>
+        <div class="emergency-box">
+          <div class="em-label">Emergency / After Hours</div>
+          <div class="em-text">+1 (800) 555-HLAW</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="law-footer">
+    <div class="lf-inner">
+      <div class="lf-brand"><div class="lf-brand-name">Hargrove & Ellis LLP</div><div class="lf-tagline">Attorneys at Law · Est. 1984</div></div>
+      <div><div class="lf-col-title">Practice</div><ul class="lf-col-links"><li><a>Corporate</a></li><li><a>Litigation</a></li></ul></div>
+      <div><div class="lf-col-title">Firm</div><ul class="lf-col-links"><li><a onclick="showPage('about')">Attorneys</a></li></ul></div>
+      <div><div class="lf-col-title">Connect</div><ul class="lf-col-links"><li><a onclick="showPage('home')">Home</a></li></ul></div>
+    </div>
+    <div class="lf-bottom"><div>© 2024 Hargrove & Ellis LLP. All Rights Reserved.</div><div>Attorney Advertising · Prior results do not guarantee a similar outcome.</div></div>
+  </div>
+</div>
+
+<script>
+const tests=[
+  {q:'"Hargrove & Ellis didn\'t just win our case — they changed the trajectory of our company. Their command of the courtroom is unlike anything I have ever witnessed."',a:'— Chairman, Fortune 500 Corporation'},
+  {q:'"When my family needed help most, Hargrove & Ellis treated us with dignity and fought relentlessly on our behalf. The result exceeded our every expectation."',a:'— Individual Client, Estate Dispute'},
+  {q:'"We\'ve worked with many law firms over our 30-year history. None have matched the strategic clarity and courtroom force that Hargrove & Ellis brings."',a:'— General Counsel, Technology Company'}
+];
+function setTest(i){
+  document.querySelectorAll('.t-dot').forEach((d,j)=>d.classList.toggle('active',i===j));
+  document.getElementById('test-text').textContent=tests[i].q;
+  document.getElementById('test-attr').textContent=tests[i].a;
+}
+setInterval(()=>{
+  const active=document.querySelector('.t-dot.active');
+  const dots=[...document.querySelectorAll('.t-dot')];
+  setTest((dots.indexOf(active)+1)%3);
+},5000);
+
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(n).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('nav-'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu(){
+  const menu = document.getElementById('mobileMenu');
+  menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+}
+
+function submitLaw(){
+  const e=document.getElementById('lf-email').value.trim();
+  const m=document.getElementById('lf-msg').value.trim();
+  if(!e||!m){alert('Please provide your email and describe your matter.');return;}
+  document.getElementById('law-success').style.display='block';
+  ['lf-first','lf-last','lf-email','lf-phone','lf-msg'].forEach(id=>{document.getElementById(id).value=''});
+  setTimeout(()=>{document.getElementById('law-success').style.display='none'},8000);
+}
+</script>
+</body>
+</html>
